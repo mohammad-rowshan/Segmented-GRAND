@@ -444,12 +444,12 @@ class rateprofile:
         return np.array([i[2] for i in mask])
     
 
-    def critical_set_flag(self,frozen_bits:np.int):
+    def critical_set_flag(self,frozen_bits:int):
         #cnt = 0
         #critical_set = np.zeros(N, dtype=np.int8)
         hw = []
         critical_set = []
-        A = -1 * np.ones((self.n + 1, self.N), dtype=np.int)    #an extra row for frozen_bits
+        A = -1 * np.ones((self.n + 1, self.N), dtype=int)    #an extra row for frozen_bits
         for ii in range(self.N):
             A[-1, self.bitreversed(ii,self.n)] = frozen_bits[ii]
         #A[-1, :] = frozen_bits
