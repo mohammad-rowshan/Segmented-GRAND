@@ -838,7 +838,7 @@ def getNextState2(in_bit, cur_state1, cur_state2, m1, m2, bit_flag):
 
 def conv_encode(in_code, gen, m):
     # function to find the convolutional code for given input code (input code must be padded with zeros)
-    #cur_state = np.zeros(m, dtype=np.int)         # intial state is [0 0 0 ...]
+    #cur_state = np.zeros(m, dtype=int)         # intial state is [0 0 0 ...]
     cur_state = [0 for i in range(m)]#np.zeros(m, dtype=int)
     len_in_code = len(in_code)           # length of input code padded with zeros
     conv_code = np.zeros(len_in_code, dtype=int)     
@@ -856,7 +856,7 @@ def conv_encode(in_code, gen, m):
 
 def convR_encode(in_code, gen, m, pc_mask):
     # function to find the convolutional code for given input code (input code must be padded with zeros)
-    #cur_state = np.zeros(m, dtype=np.int)         # intial state is [0 0 0 ...]
+    #cur_state = np.zeros(m, dtype=int)         # intial state is [0 0 0 ...]
     cur_state = [0 for i in range(m)]#np.zeros(m, dtype=int)
     len_in_code = len(in_code)           # length of input code padded with zeros
     conv_code = np.zeros(len_in_code, dtype=int)     
@@ -878,7 +878,7 @@ def convR_encode(in_code, gen, m, pc_mask):
 
 def conv2_encode(in_code, gen1, gen2, m1, m2, pc_mask, bit_flag):
     # function to find the convolutional code for given input code (input code must be padded with zeros)
-    #cur_state = np.zeros(m, dtype=np.int)         # intial state is [0 0 0 ...]
+    #cur_state = np.zeros(m, dtype=int)         # intial state is [0 0 0 ...]
     cur_state1 = [0 for i in range(m1)]#np.zeros(m, dtype=int)
     cur_state2 = [0 for i in range(m2)]#np.zeros(m, dtype=int)
     len_in_code = len(in_code)           # length of input code padded with zeros
@@ -894,7 +894,7 @@ def conv2_encode(in_code, gen1, gen2, m1, m2, pc_mask, bit_flag):
 
 def conv2R_encode(in_code, gen1, gen2, m1, m2, pc_mask, bit_flag, frozen_flag):
     # function to find the convolutional code for given input code (input code must be padded with zeros)
-    #cur_state = np.zeros(m, dtype=np.int)         # intial state is [0 0 0 ...]
+    #cur_state = np.zeros(m, dtype=int)         # intial state is [0 0 0 ...]
     cur_state1 = [0 for i in range(m1)]   #np.zeros(m, dtype=int)
     cur_state2 = [0 for i in range(m2)]   #np.zeros(m, dtype=int)
     len_in_code = len(in_code)           # length of input code padded with zeros
@@ -909,14 +909,14 @@ def conv2R_encode(in_code, gen1, gen2, m1, m2, pc_mask, bit_flag, frozen_flag):
     return conv_code
 
 
-def generate_critical_set(frozen_bits:np.int):
+def generate_critical_set(frozen_bits:int):
     N = frozen_bits.size #array
     n = int(np.log2(N))
     #cnt = 0
     #critical_set = np.zeros(N, dtype=np.int8)
     hw = []
     critical_set = []
-    A = -1 * np.ones((n + 1, N), dtype=np.int)    #an extra row for frozen_bits
+    A = -1 * np.ones((n + 1, N), dtype=int)    #an extra row for frozen_bits
     for ii in range(N):
         A[-1, bitreversed(ii,n)] = frozen_bits[ii]
     #A[-1, :] = frozen_bits
